@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentra Tierlist</title>
+<meta name="description" content="Minecraft PvP tier rankings for Axe, Crystal, Sword, Mace, Nethpot, SMP, UHC and Diapot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1218; --surface:#151c25; --surface-2:#1c2531; --line:#283342;
+  --text:#e8edf4; --muted:#8996a8; --accent:#5aa9ff;
+  --gold:#e6b33c; --silver:#aab4c2; --bronze:#c27a4a;
+  --font-display:"Chakra Petch",system-ui,sans-serif; --font-body:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.5}
+body{min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header{border-bottom:1px solid var(--line);background:var(--surface)}
+.bar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:var(--font-display);font-weight:700;font-size:1.5rem;letter-spacing:.02em;text-decoration:none}
+.logo span{color:var(--accent)}
+.search{margin-left:auto;position:relative}
+.search input{width:240px;max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--text);padding:9px 12px;font:inherit}
+.search input::placeholder{color:var(--muted)}
+
+nav{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:600 .95rem var(--font-display);padding:12px 14px;cursor:pointer;white-space:nowrap}
+nav button:hover{color:var(--text)}
+nav button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+
+main{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+.head,.row{display:grid;grid-template-columns:72px minmax(180px,1.4fr) 90px minmax(0,2.6fr);align-items:center;gap:14px}
+.head{padding:0 14px 8px;color:var(--muted);font-size:.85rem}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:8px;padding:10px 14px;cursor:pointer;width:100%;text-align:left;color:inherit;font:inherit}
+.row:hover{background:var(--surface-2)}
+
+.rank{font-family:var(--font-display);font-weight:700;font-size:1.25rem;display:flex;align-items:center;justify-content:center;height:48px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
+.rank.r1{background:var(--gold);color:#241a00}
+.rank.r2{background:var(--silver);color:#16202c}
+.rank.r3{background:var(--bronze);color:#2a1305}
+
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.who img{width:44px;height:44px;border-radius:6px;background:var(--surface-2);image-rendering:pixelated;flex:none}
+.who b{display:block;font-family:var(--font-display);font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who small{color:var(--muted)}
+
+.region{justify-self:start;font-weight:600;font-size:.85rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.region.NA{color:#ff9a8a;border-color:#6b3a33}.region.EU{color:#8ee0a4;border-color:#2f6140}
+.region.AS{color:#f0c46a;border-color:#6b5524}.region.SA{color:#c9a4ff;border-color:#4d3a73}
+.region.AU{color:#7fd6e8;border-color:#2b5c68}.region.AF{color:#ffb27a;border-color:#6b4524}.region.ME{color:#f59ac8;border-color:#6b3552}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:4px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);line-height:1.15}
+.chip i{font-style:normal;font-size:.68rem;color:var(--muted)}
+.chip b{font-family:var(--font-display);font-size:.9rem}
+.chip.HT1,.chip.HT2{border-color:var(--gold)}.chip.HT1 b,.chip.HT2 b{color:var(--gold)}
+.chip.LT1,.chip.LT2{border-color:#7a6a3c}.chip.LT1 b,.chip.LT2 b{color:#d6bf7c}
+.chip.HT3,.chip.HT4,.chip.HT5{border-color:#3b5f8c}.chip.HT3 b,.chip.HT4 b,.chip.HT5 b{color:var(--accent)}
+.chip.none{opacity:.35}
+.chip.none b{color:var(--muted)}
+
+.state{padding:48px 16px;text-align:center;color:var(--muted)}
+.state b{display:block;color:var(--text);font-family:var(--font-display);font-size:1.15rem;margin-bottom:6px}
+
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);padding:0;width:min(460px,92vw)}
+dialog::backdrop{background:rgba(5,8,12,.7)}
+.modal{padding:22px}
+.modal .top{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.modal .top img{width:84px;height:84px;border-radius:8px;image-rendering:pixelated}
+.modal h2{font-family:var(--font-display);font-size:1.5rem}
+.modal .pts{color:var(--muted)}
+.modal .chips{gap:8px}
+.modal button.close{margin-top:20px;width:100%;padding:10px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:6px;font:inherit;cursor:pointer}
+
+@media (max-width:760px){
+  .head{display:none}
+  .row{grid-template-columns:56px 1fr 70px;grid-template-areas:"rank who region" "chips chips chips"}
+  .row .rank{grid-area:rank;height:44px}.row .who{grid-area:who}.row .region{grid-area:region}.row .chips{grid-area:chips}
+  .search{margin-left:0;width:100%}.search input{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="/">Sentra<span>Tierlist</span></a>
+    <label class="search"><span class="sr" hidden>Search players</span><input id="q" type="search" placeholder="Search a player" autocomplete="off"></label>
+  </div>
+  <nav id="tabs" role="tablist" aria-label="Gamemodes"></nav>
+</header>
+
+<main>
+  <div class="head" id="head"><span>Rank</span><span>Player</span><span>Region</span><span>Tiers</span></div>
+  <div id="list" aria-live="polite"></div>
+</main>
+
+<dialog id="dlg"><div class="modal" id="modal"></div></dialog>
+
+<script>
+const MODES = [["overall","Overall"],["axe","Axe"],["crystal","Crystal"],["sword","Sword"],["mace","Mace"],["nethpot","Nethpot"],["smp","SMP"],["uhc","UHC"],["diapot","Diapot"]];
+const LABEL = Object.fromEntries(MODES);
+let mode = (location.hash || "#overall").slice(1);
+if (!LABEL[mode]) mode = "overall";
+let players = [];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const skin = (n, size) => `https://mc-heads.net/avatar/${encodeURIComponent(n)}/${size}`;
+
+function renderTabs() {
+  $("#tabs").innerHTML = MODES.map(([id, name]) =>
+    `<button role="tab" aria-selected="${id === mode}" data-mode="${id}">${name}</button>`).join("");
+}
+
+function chips(p, only) {
+  const modes = MODES.slice(1).map((m) => m[0]);
+  return modes.map((m) => {
+    const t = p.tiers[m];
+    return `<span class="chip ${t || "none"}" title="${LABEL[m]}"><i>${LABEL[m]}</i><b>${t || "-"}</b></span>`;
+  }).join("");
+}
+
+function render() {
+  const term = $("#q").value.trim().toLowerCase();
+  const rows = players.filter((p) => !term || p.name.toLowerCase().includes(term));
+  if (!rows.length) {
+    $("#head").hidden = true;
+    $("#list").innerHTML = term
+      ? `<div class="state"><b>No player found</b>Check the spelling of "${esc(term)}".</div>`
+      : `<div class="state"><b>No ranked players yet</b>Results appear here as soon as the Discord bot registers a tier.</div>`;
+    return;
+  }
+  $("#head").hidden = false;
+  $("#list").innerHTML = rows.map((p) => `
+    <button class="row" data-name="${esc(p.name)}">
+      <span class="rank ${p.rank <= 3 ? "r" + p.rank : ""}">${p.rank}</span>
+      <span class="who"><img src="${skin(p.name, 88)}" alt="" loading="lazy"><span><b>${esc(p.name)}</b><small>${esc(p.title)} (${p.points} points)</small></span></span>
+      <span class="region ${esc(p.region || "")}">${esc(p.region || "-")}</span>
+      <span class="chips">${chips(p)}</span>
+    </button>`).join("");
+}
+
+async function load() {
+  $("#list").innerHTML = `<div class="state">Loading rankings...</div>`;
+  try {
+    const url = mode === "overall" ? "/api/players" : `/api/players?mode=${mode}`;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    players = await r.json();
+    render();
+  } catch {
+    $("#head").hidden = true;
+    $("#list").innerHTML = `<div class="state"><b>Could not load rankings</b>Refresh the page. If it keeps happening, check the Redis variables in Vercel.</div>`;
+  }
+}
+
+function openPlayer(name) {
+  const p = players.find((x) => x.name === name);
+  if (!p) return;
+  $("#modal").innerHTML = `
+    <div class="top"><img src="${skin(p.name, 168)}" alt=""><div><h2>${esc(p.name)}</h2><div>${esc(p.title)}</div><div class="pts">${p.points} points, region ${esc(p.region || "unknown")}</div></div></div>
+    <div class="chips">${chips(p)}</div>
+    <button class="close" onclick="document.getElementById('dlg').close()">Close</button>`;
+  $("#dlg").showModal();
+}
+
+$("#tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  mode = b.dataset.mode; location.hash = mode; renderTabs(); load();
+});
+$("#list").addEventListener("click", (e) => {
+  const row = e.target.closest(".row"); if (row) openPlayer(row.dataset.name);
+});
+$("#dlg").addEventListener("click", (e) => { if (e.target.id === "dlg") e.target.close(); });
+$("#q").addEventListener("input", render);
+
+renderTabs(); load();
+</script>
+</body>
+</html>
